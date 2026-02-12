@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SRK Interiors & Designers - Luxury Interior Design</title>
+    <title>SRK Interiors & Designers</title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -26,14 +26,12 @@
             background: var(--bg-dark);
             color: var(--text-light);
             overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
         }
 
         html {
             scroll-behavior: smooth;
         }
 
-        /* Navigation */
         nav {
             position: fixed;
             top: 0;
@@ -52,15 +50,15 @@
             background: rgba(15, 15, 15, 0.95);
             backdrop-filter: blur(20px);
             padding: 1.5rem 4rem;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
         }
 
         .logo {
             font-family: 'Cormorant Garamond', serif;
             font-size: 2rem;
             font-weight: 600;
-            letter-spacing: 2px;
             color: var(--text-light);
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 0.2s;
         }
 
         .logo span {
@@ -73,27 +71,51 @@
             list-style: none;
         }
 
+        .nav-links li {
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .nav-links li:nth-child(1) { animation-delay: 0.3s; }
+        .nav-links li:nth-child(2) { animation-delay: 0.4s; }
+        .nav-links li:nth-child(3) { animation-delay: 0.5s; }
+        .nav-links li:nth-child(4) { animation-delay: 0.6s; }
+        .nav-links li:nth-child(5) { animation-delay: 0.7s; }
+
         .nav-links a {
             color: var(--text-light);
             text-decoration: none;
             font-size: 0.9rem;
             font-weight: 300;
-            letter-spacing: 1px;
+            position: relative;
             transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary-gold);
+            transition: width 0.4s ease;
         }
 
         .nav-links a:hover {
             color: var(--primary-gold);
         }
 
-        /* Hero Section */
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
         .hero {
             height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
-            overflow: hidden;
             background: linear-gradient(135deg, rgba(15, 15, 15, 0.9) 0%, rgba(26, 26, 26, 0.8) 100%);
         }
 
@@ -109,6 +131,8 @@
             font-weight: 300;
             line-height: 1.2;
             margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: slideUp 1.2s ease forwards 0.5s;
         }
 
         .hero h1 span {
@@ -123,6 +147,8 @@
             letter-spacing: 3px;
             text-transform: uppercase;
             color: var(--text-gray);
+            opacity: 0;
+            animation: slideUp 1.2s ease forwards 0.7s;
         }
 
         .cta-button {
@@ -137,21 +163,41 @@
             letter-spacing: 2px;
             text-transform: uppercase;
             font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: slideUp 1.2s ease forwards 0.9s;
             transition: all 0.4s ease;
         }
 
-        .cta-button:hover {
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
             background: var(--primary-gold);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover {
             color: var(--primary-dark);
         }
 
-        /* About Section */
-        .about {
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .section {
             padding: 8rem 4rem;
+        }
+
+        .about {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 6rem;
-            align-items: center;
             max-width: 1400px;
             margin: 0 auto;
         }
@@ -169,11 +215,9 @@
             line-height: 1.8;
             color: var(--text-gray);
             margin-bottom: 1.5rem;
-            font-weight: 300;
         }
 
         .about-image {
-            position: relative;
             height: 500px;
             overflow: hidden;
         }
@@ -189,9 +233,7 @@
             transform: scale(1.05);
         }
 
-        /* Services Section */
         .services {
-            padding: 8rem 4rem;
             background: rgba(26, 26, 26, 0.5);
         }
 
@@ -204,7 +246,6 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: 4.5rem;
             font-weight: 300;
-            color: var(--text-light);
             margin-bottom: 1rem;
         }
 
@@ -244,21 +285,13 @@
         .service-card h3 {
             font-family: 'Cormorant Garamond', serif;
             font-size: 2rem;
-            font-weight: 500;
             margin-bottom: 1rem;
-            color: var(--text-light);
         }
 
         .service-card p {
             font-size: 0.95rem;
             line-height: 1.7;
             color: var(--text-gray);
-            font-weight: 300;
-        }
-
-        /* Portfolio Section */
-        .portfolio {
-            padding: 8rem 4rem;
         }
 
         .portfolio-grid {
@@ -289,17 +322,13 @@
 
         .portfolio-overlay {
             position: absolute;
-            top: 0;
+            bottom: 0;
             left: 0;
             right: 0;
-            bottom: 0;
-            background: linear-gradient(180deg, transparent 0%, rgba(15, 15, 15, 0.9) 100%);
+            background: linear-gradient(transparent, rgba(15, 15, 15, 0.9));
+            padding: 3rem;
             opacity: 0;
             transition: opacity 0.5s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 3rem;
         }
 
         .portfolio-item:hover img {
@@ -313,8 +342,6 @@
         .portfolio-overlay h3 {
             font-family: 'Cormorant Garamond', serif;
             font-size: 2.5rem;
-            font-weight: 500;
-            color: var(--text-light);
             margin-bottom: 0.5rem;
         }
 
@@ -325,9 +352,7 @@
             text-transform: uppercase;
         }
 
-        /* Process Section */
         .process {
-            padding: 8rem 4rem;
             background: rgba(26, 26, 26, 0.3);
         }
 
@@ -356,21 +381,16 @@
         .process-step h3 {
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.8rem;
-            font-weight: 500;
             margin-bottom: 1rem;
-            color: var(--text-light);
         }
 
         .process-step p {
             font-size: 0.95rem;
             line-height: 1.7;
             color: var(--text-gray);
-            font-weight: 300;
         }
 
-        /* Contact Section */
         .contact {
-            padding: 8rem 4rem;
             background: rgba(26, 26, 26, 0.5);
         }
 
@@ -405,41 +425,31 @@
 
         .contact-item {
             display: flex;
-            align-items: flex-start;
             gap: 1.5rem;
         }
 
         .contact-item i {
             font-size: 1.5rem;
             color: var(--primary-gold);
-            margin-top: 0.3rem;
         }
 
-        .contact-item div h4 {
+        .contact-item h4 {
             font-size: 0.9rem;
             color: var(--text-gray);
             text-transform: uppercase;
-            letter-spacing: 1px;
             margin-bottom: 0.5rem;
         }
 
-        .contact-item div p {
+        .contact-item p {
             font-size: 1rem;
             color: var(--text-light);
             margin: 0.3rem 0;
-            word-wrap: break-word;
         }
 
         .contact-form {
             display: flex;
             flex-direction: column;
             gap: 2rem;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
         }
 
         .contact-form input,
@@ -450,14 +460,12 @@
             color: var(--text-light);
             font-family: 'Montserrat', sans-serif;
             font-size: 1rem;
-            transition: all 0.3s ease;
         }
 
         .contact-form input:focus,
         .contact-form textarea:focus {
             outline: none;
             border-color: var(--primary-gold);
-            background: rgba(26, 26, 26, 0.8);
         }
 
         .contact-form textarea {
@@ -476,44 +484,17 @@
             font-weight: 600;
             cursor: pointer;
             transition: all 0.4s ease;
-            align-self: flex-start;
         }
 
         .submit-button:hover {
             background: var(--accent-gold);
             transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
         }
 
-        /* Footer */
         footer {
-            padding: 4rem;
+            padding: 3rem;
             text-align: center;
             border-top: 1px solid rgba(212, 175, 55, 0.2);
-        }
-
-        .footer-content {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .social-links a {
-            color: var(--text-gray);
-            font-size: 1.5rem;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-
-        .social-links a:hover {
-            color: var(--primary-gold);
-            transform: translateY(-3px);
         }
 
         footer p {
@@ -521,16 +502,34 @@
             font-size: 0.9rem;
         }
 
-        /* Responsive Design */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         @media (max-width: 1024px) {
-            nav {
-                padding: 2rem;
-            }
-
-            .hero h1 {
-                font-size: 4rem;
-            }
-
             .about,
             .contact-container {
                 grid-template-columns: 1fr;
@@ -574,19 +573,9 @@
 
             .hero p {
                 font-size: 0.9rem;
-                letter-spacing: 2px;
             }
 
-            .cta-button {
-                padding: 1rem 2rem;
-                font-size: 0.8rem;
-            }
-
-            .about,
-            .services,
-            .portfolio,
-            .process,
-            .contact {
+            .section {
                 padding: 6rem 1.5rem;
             }
 
@@ -602,48 +591,15 @@
             .services-grid,
             .process-steps {
                 grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .service-card {
-                padding: 2rem;
-            }
-
-            .portfolio-item {
-                height: 400px;
-            }
-
-            .contact-item div p {
-                font-size: 0.9rem;
             }
 
             .submit-button {
                 width: 100%;
             }
         }
-
-        @media (max-width: 480px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 0.75rem;
-            }
-
-            .section-title h2 {
-                font-size: 2rem;
-            }
-
-            .about-content h2,
-            .contact-info h2 {
-                font-size: 2rem;
-            }
-        }
     </style>
 </head>
 <body>
-    <!-- Navigation -->
     <nav id="navbar">
         <div class="logo">SRK <span>Interiors</span></div>
         <ul class="nav-links">
@@ -655,7 +611,6 @@
         </ul>
     </nav>
 
-    <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-content">
             <h1>Transforming Spaces<span>Creating Experiences</span></h1>
@@ -664,150 +619,133 @@
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="about-content">
-            <h2>About SRK</h2>
-            <p>At SRK Interiors & Designers, we believe that every space tells a story. With over a decade of experience in transforming residential and commercial spaces, we bring your vision to life with meticulous attention to detail and innovative design solutions.</p>
-            <p>Our team of passionate designers combines contemporary aesthetics with timeless elegance, creating environments that not only look stunning but also enhance the way you live and work.</p>
-            <p>From concept to completion, we handle every aspect of your interior design project with professionalism and creativity, ensuring that the final result exceeds your expectations.</p>
-        </div>
-        <div class="about-image">
-            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&h=1000&fit=crop" alt="Luxury Interior Design">
+    <section id="about" class="section reveal">
+        <div class="about">
+            <div class="about-content">
+                <h2>About SRK</h2>
+                <p>At SRK Interiors & Designers, we believe that every space tells a story. With over a decade of experience in transforming residential and commercial spaces, we bring your vision to life with meticulous attention to detail and innovative design solutions.</p>
+                <p>Our team of passionate designers combines contemporary aesthetics with timeless elegance, creating environments that not only look stunning but also enhance the way you live and work.</p>
+                <p>From concept to completion, we handle every aspect of your interior design project with professionalism and creativity, ensuring that the final result exceeds your expectations.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&h=1000&fit=crop" alt="Interior Design">
+            </div>
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="services">
-        <div class="section-title">
+    <section id="services" class="section services">
+        <div class="section-title reveal">
             <h2>Our Services</h2>
             <p>What We Offer</p>
         </div>
         <div class="services-grid">
-            <div class="service-card">
+            <div class="service-card reveal">
                 <div class="service-icon">🏠</div>
                 <h3>Residential Design</h3>
-                <p>Transform your home into a personalized sanctuary with our comprehensive residential design services. From modern apartments to luxurious villas, we create spaces that reflect your lifestyle and personality.</p>
+                <p>Transform your home into a personalized sanctuary with our comprehensive residential design services.</p>
             </div>
-            <div class="service-card">
+            <div class="service-card reveal">
                 <div class="service-icon">🏢</div>
                 <h3>Commercial Interiors</h3>
-                <p>Elevate your business environment with sophisticated commercial interiors. We design offices, retail spaces, and hospitality venues that impress clients and inspire productivity.</p>
+                <p>Elevate your business environment with sophisticated commercial interiors.</p>
             </div>
-            <div class="service-card">
+            <div class="service-card reveal">
                 <div class="service-icon">📐</div>
                 <h3>Space Planning</h3>
-                <p>Optimize your space with intelligent layout solutions. Our expert space planning ensures maximum functionality while maintaining aesthetic appeal and flow.</p>
+                <p>Optimize your space with intelligent layout solutions.</p>
             </div>
-            <div class="service-card">
+            <div class="service-card reveal">
                 <div class="service-icon">🎨</div>
                 <h3>Custom Furniture</h3>
-                <p>Unique pieces crafted to perfection. We design and source custom furniture that complements your interior design and meets your specific requirements.</p>
+                <p>Unique pieces crafted to perfection.</p>
             </div>
-            <div class="service-card">
+            <div class="service-card reveal">
                 <div class="service-icon">💡</div>
                 <h3>Lighting Design</h3>
-                <p>Create the perfect ambiance with strategic lighting solutions. We design lighting schemes that enhance your space's beauty and functionality.</p>
+                <p>Create the perfect ambiance with strategic lighting solutions.</p>
             </div>
-            <div class="service-card">
+            <div class="service-card reveal">
                 <div class="service-icon">🔄</div>
                 <h3>Renovation</h3>
-                <p>Breathe new life into existing spaces. Our renovation services combine preservation with innovation, updating your interiors while respecting their original character.</p>
+                <p>Breathe new life into existing spaces.</p>
             </div>
         </div>
     </section>
 
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio">
-        <div class="section-title">
+    <section id="portfolio" class="section">
+        <div class="section-title reveal">
             <h2>Our Work</h2>
             <p>Featured Projects</p>
         </div>
         <div class="portfolio-grid">
-            <div class="portfolio-item large">
-                <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1600&h=800&fit=crop" alt="Modern Living Room">
+            <div class="portfolio-item large reveal">
+                <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1600&h=800&fit=crop" alt="Living Room">
                 <div class="portfolio-overlay">
                     <h3>Contemporary Villa</h3>
                     <p>Residential • Chennai</p>
                 </div>
             </div>
-            <div class="portfolio-item">
-                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop" alt="Luxury Bedroom">
+            <div class="portfolio-item reveal">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop" alt="Bedroom">
                 <div class="portfolio-overlay">
                     <h3>Master Suite</h3>
                     <p>Residential • Trichy</p>
                 </div>
             </div>
-            <div class="portfolio-item">
-                <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&h=600&fit=crop" alt="Modern Kitchen">
+            <div class="portfolio-item reveal">
+                <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&h=600&fit=crop" alt="Kitchen">
                 <div class="portfolio-overlay">
                     <h3>Gourmet Kitchen</h3>
                     <p>Residential • Madurai</p>
                 </div>
             </div>
-            <div class="portfolio-item">
-                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=600&fit=crop" alt="Corporate Office">
-                <div class="portfolio-overlay">
-                    <h3>Executive Office</h3>
-                    <p>Commercial • Coimbatore</p>
-                </div>
-            </div>
-            <div class="portfolio-item">
-                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop" alt="Dining Room">
-                <div class="portfolio-overlay">
-                    <h3>Dining Experience</h3>
-                    <p>Residential • Trichy</p>
-                </div>
-            </div>
         </div>
     </section>
 
-    <!-- Process Section -->
-    <section class="process">
-        <div class="section-title">
+    <section class="section process">
+        <div class="section-title reveal">
             <h2>Our Process</h2>
             <p>How We Work</p>
         </div>
         <div class="process-steps">
-            <div class="process-step">
+            <div class="process-step reveal">
                 <div class="step-number">01</div>
                 <h3>Consultation</h3>
-                <p>We begin by understanding your vision, requirements, and budget through detailed consultations.</p>
+                <p>We begin by understanding your vision, requirements, and budget.</p>
             </div>
-            <div class="process-step">
+            <div class="process-step reveal">
                 <div class="step-number">02</div>
                 <h3>Concept Design</h3>
-                <p>Our designers create mood boards, 3D visualizations, and detailed plans to bring your ideas to life.</p>
+                <p>Our designers create mood boards and detailed plans.</p>
             </div>
-            <div class="process-step">
+            <div class="process-step reveal">
                 <div class="step-number">03</div>
                 <h3>Development</h3>
-                <p>We refine the design, select materials, and finalize every detail to ensure perfection.</p>
+                <p>We refine the design and finalize every detail.</p>
             </div>
-            <div class="process-step">
+            <div class="process-step reveal">
                 <div class="step-number">04</div>
                 <h3>Execution</h3>
-                <p>Our team manages the entire implementation, ensuring quality and timely completion.</p>
+                <p>Our team manages the entire implementation.</p>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="section-title">
+    <section id="contact" class="section contact">
+        <div class="section-title reveal">
             <h2>Get In Touch</h2>
             <p>Let's Create Together</p>
         </div>
         <div class="contact-container">
-            <div class="contact-info">
+            <div class="contact-info reveal">
                 <h2>Let's Discuss Your Project</h2>
-                <p>Ready to transform your space? Get in touch with us today and let's bring your vision to life.</p>
+                <p>Ready to transform your space? Get in touch with us today.</p>
                 <div class="contact-details">
                     <div class="contact-item">
                         <i>📍</i>
                         <div>
                             <h4>Address</h4>
-                            <p>Alampattipudur, Manapparai Main Road,</p>
+                            <p>Alampattipudur, Manapparai Main Road</p>
                             <p>Trichy, Tamil Nadu</p>
                         </div>
                     </div>
@@ -828,87 +766,61 @@
                     </div>
                 </div>
             </div>
-            <form class="contact-form" id="contactForm">
-                <div class="form-group">
-                    <input type="text" id="name" placeholder="Your Name" required>
-                </div>
-                <div class="form-group">
-                    <input type="email" id="email" placeholder="Your Email" required>
-                </div>
-                <div class="form-group">
-                    <input type="tel" id="phone" placeholder="Your Phone">
-                </div>
-                <div class="form-group">
-                    <textarea id="message" placeholder="Tell us about your project" required></textarea>
-                </div>
+            <form class="contact-form reveal" id="contactForm">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Your Email" required>
+                <input type="tel" id="phone" placeholder="Your Phone">
+                <textarea id="message" placeholder="Tell us about your project" required></textarea>
                 <button type="submit" class="submit-button">Send Message</button>
             </form>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
-        <div class="footer-content">
-            <div class="social-links">
-                <a href="#">📘</a>
-                <a href="#">📷</a>
-                <a href="#">🐦</a>
-                <a href="#">💼</a>
-            </div>
-            <p>&copy; 2026 SRK Interiors & Designers. All rights reserved. Crafted with excellence.</p>
-        </div>
+        <p>&copy; 2026 SRK Interiors & Designers. All rights reserved.</p>
     </footer>
 
     <script>
-        // Navbar scroll effect
         const navbar = document.getElementById('navbar');
+        
         window.addEventListener('scroll', function() {
             if (window.scrollY > 100) {
                 navbar.classList.add('scrolled');
             } else {
                 navbar.classList.remove('scrolled');
             }
-        });
-
-        // Smooth scroll for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
+            
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(function(element) {
+                const top = element.getBoundingClientRect().top;
+                if (top < window.innerHeight - 100) {
+                    element.classList.add('active');
                 }
             });
         });
 
-        // WhatsApp Form Submission
-        const contactForm = document.getElementById('contactForm');
-        contactForm.addEventListener('submit', function(e) {
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            
-            // Get form values
             const name = document.getElementById('name').value;
             const email = document.getElementById('email').value;
             const phone = document.getElementById('phone').value;
             const message = document.getElementById('message').value;
             
-            // Create WhatsApp message
-            const whatsappText = 'Hello! I am interested in your interior design services.\n\n' +
-                'Name: ' + name + '\n' +
-                'Email: ' + email + '\n' +
-                'Phone: ' + phone + '\n' +
-                'Message: ' + message;
+            const text = 'Hello! I am interested in your interior design services.\n\nName: ' + name + '\nEmail: ' + email + '\nPhone: ' + phone + '\nMessage: ' + message;
+            const url = 'https://wa.me/918778635859?text=' + encodeURIComponent(text);
             
-            const whatsappMessage = encodeURIComponent(whatsappText);
-            
-            // Open WhatsApp
-            window.open('https://wa.me/918778635859?text=' + whatsappMessage, '_blank');
-            
-            // Reset form
-            contactForm.reset();
+            window.open(url, '_blank');
+            this.reset();
         });
     </script>
 </body>
